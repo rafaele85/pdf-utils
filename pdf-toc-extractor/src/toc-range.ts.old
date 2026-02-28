@@ -1,0 +1,39 @@
+// src/toc-range.ts
+
+import { scorePage } from "./toc-scorer";
+
+interface PageData {
+  pageNum: number;
+  text: string;
+  lineCount: number;
+}
+
+const SCORE_THRESHOLD = 0.3;
+const DROP_THRESHOLD = 0.2;
+
+export const findTocRange = (pages: PageData[], totalPages: number) => {
+  const scored = pages.map((p) => ({
+    ...scorePage(p.text, p.pageNum, totalPages),
+    lineCount: p.lineCount,
+  }));
+
+  // Find first page above threshold
+  const startIdx = scored.findIndex((s) => s.score >= SCORE_THRESHOLD);
+  if (startIdx === -1) return null;
+
+  // Walk forward while pages maintain TOC-like scores
+  let endIdx = startIdx;
+  for (let i = startIdx + 1; i < scored.length; i++) {
+    if (scored[i].score >= DROP_THRESHOLD) {
+      endIdx = i;
+    } else {
+      break;
+    }
+  }
+
+  return {
+    startPage: scored[startIdx].pageNum,
+    endPage: scored[endIdx].pageNum,
+    pages: scored.slice(startIdx, endIdx + 1),
+  };
+};

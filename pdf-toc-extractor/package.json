@@ -1,0 +1,23 @@
+{
+  "name": "pdf-toc-extractor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/node": "^25.3.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs": "^2.5.4",
+    "pdfjs-dist": "^5.4.624",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}
